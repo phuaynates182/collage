@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Azure Collage Studio — Crea collages de fotos profesionales con plantillas de 5 a 20 fotos y descárgalos en PNG.">
+  <title>Azure Collage Studio · Creador de collages profesional</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a36'/%3E%3Crect x='12' y='14' width='20' height='26' rx='4' fill='none' stroke='%2367d6ff' stroke-width='3'/%3E%3Crect x='32' y='10' width='18' height='22' rx='4' fill='none' stroke='%234c9aff' stroke-width='3'/%3E%3Crect x='24' y='34' width='22' height='18' rx='4' fill='none' stroke='%23a5b4fc' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Fondo decorativo con desenfoque azul -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+    <div class="grid-lines"></div>
+  </div>
+
+  <!-- Iconos SVG -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="9" cy="10" r="1.8" fill="currentColor"/>
+      <path d="m5 18 5-5 3.5 3.5L16 14l3 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M18.5 15.5l.8 2.4 2.2.8-2.2.8-.8 2.4-.8-2.4-2.2-.8 2.2-.8.8-2.4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <rect x="13" y="4" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <rect x="4" y="13" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <rect x="13" y="13" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24">
+      <path d="M5 4v6m0 4v6M12 4v10m0 4v2M19 4v3m0 4v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="5" cy="12" r="2" fill="currentColor"/>
+      <circle cx="12" cy="16" r="2" fill="currentColor"/>
+      <circle cx="19" cy="9" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24">
+      <path d="M12 3.5c4.8 0 8.5 3.5 8.5 7.8 0 2.6-2 4.2-4.2 4.2h-1.4c-1 0-1.9.8-1.9 1.9 0 .5.2 1 .5 1.4.3.4.5.9.5 1.4 0 1.2-1 1.8-2 1.8-4.7 0-8.5-3.9-8.5-8.7S7.2 3.5 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="8.2" cy="10" r="1.2" fill="currentColor"/>
+      <circle cx="12" cy="7.6" r="1.2" fill="currentColor"/>
+      <circle cx="15.8" cy="10" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-type" viewBox="0 0 24 24">
+      <path d="M5 5h14M12 5v14M8.5 19h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24">
+      <path d="m5 19 9.5-9.5M14 4l.8 2.2L17 7l-2.2.8L14 10l-.8-2.2L11 7l2.2-.8L14 4ZM19 12l.5 1.5L21 14l-1.5.5L19 16l-.5-1.5L17 14l1.5-.5L19 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4.5 6.5h15M9.5 6V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3V6M7 6.5l.8 12.2c.05.9.8 1.6 1.7 1.6h5c.9 0 1.65-.7 1.7-1.6L17 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M10 10v6M14 10v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24">
+      <path d="M20 12a8 8 0 1 1-2.6-5.9M20 4.5V10h-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M4 12a8 8 0 1 0 2.6-5.9M4 4.5V10h5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24">
+      <path d="M4 8h13m0 0-3.2-3.2M17 8l-3.2 3.2M20 16H7m0 0 3.2-3.2M7 16l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-move" viewBox="0 0 24 24">
+      <path d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.2-1.8c.3-.4.7-.7 1.3-.7h2.8c.6 0 1 .3 1.3.7L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="12" cy="12.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <!-- ===================== TOPBAR ===================== -->
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-frame f1"></span>
+          <span class="brand-frame f2"></span>
+          <span class="brand-frame f3"></span>
+        </div>
+        <div class="brand-text">
+          <h1>Azure Collage</h1>
+          <p>Estudio de collage profesional</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="privacy-pill">
+          <svg class="icon"><use href="#i-check"/></svg>
+          100% en tu navegador
+        </span>
+        <button type="button" class="btn btn-ghost" id="addPhotosTop">
+          <svg class="icon"><use href="#i-upload"/></svg>
+          Añadir fotos
+        </button>
+        <button type="button" class="btn btn-primary" id="downloadTop">
+          <svg class="icon"><use href="#i-download"/></svg>
+          Descargar PNG
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== WORKSPACE ===================== -->
+    <main class="workspace">
+      <!-- ---------- Plantillas ---------- -->
+      <aside class="panel left-panel glass" aria-label="Plantillas de collage">
+        <div class="panel-head">
+          <div>
+            <h2>Plantillas</h2>
+            <p>De 5 a 20 fotos</p>
+          </div>
+          <span class="pill" id="templateTotal">19</span>
+        </div>
+        <div class="template-list" id="templateList"></div>
+        <div class="panel-foot">
+          <p class="micro-tip"><strong>Tip:</strong> arrastra tus fotos directamente a cada celda del lienzo.</p>
+        </div>
+      </aside>
+
+      <!-- ---------- Lienzo ---------- -->
+      <section class="stage" aria-label="Lienzo del collage">
+        <div class="stage-top">
+          <div class="stage-title">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="activeTemplateName">Cine</span>
+            <span class="stage-tag" id="activeTemplateTag">1 grande + 4</span>
+            <span class="count-pill" id="photoCounter">0 / 5</span>
+          </div>
+          <div class="ratio-group" id="ratioGroup" role="group" aria-label="Formato del lienzo">
+            <button type="button" data-ratio="1" class="active">1:1</button>
+            <button type="button" data-ratio="0.8">4:5</button>
+            <button type="button" data-ratio="1.5">3:2</button>
+            <button type="button" data-ratio="1.7778">16:9</button>
+            <button type="button" data-ratio="0.5625">9:16</button>
+          </div>
+        </div>
+
+        <div class="canvas-area" id="canvasArea">
+          <div class="canvas-fit" id="canvasFit">
+            <div class="canvas-shell" id="canvasShell">
+              <canvas id="canvas" aria-label="Vista previa del collage"></canvas>
+              <div class="empty-hint" id="emptyHint">
+                <div class="empty-icon">
+                  <svg class="icon"><use href="#i-image"/></svg>
+                </div>
+                <h3>Tu collage empieza aquí</h3>
+                <p>Arrastra fotos, pégalas o pruébalo con imágenes de demo.</p>
+                <div class="empty-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="emptyUpload">
+                    <svg class="icon"><use href="#i-upload"/></svg>
+                    Subir fotos
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="emptyDemo">
+                    <svg class="icon"><use href="#i-sparkles"/></svg>
+                    Ver demo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="drop-veil" id="dropVeil">
+            <div class="drop-card">
+              <svg class="icon"><use href="#i-upload"/></svg>
+              <span>Suelta las fotos para añadirlas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-bottom glass">
+          <div class="mode-switch" id="modeSwitch" role="group" aria-label="Modo de edición">
+            <button type="button" data-mode="move" class="active" title="Arrastra para encuadrar">
+              <svg class="icon"><use href="#i-move"/></svg>
+              Ajustar
+            </button>
+            <button type="button" data-mode="swap" title="Arrastra una foto a otra celda para intercambiarlas">
+              <svg class="icon"><use href="#i-swap"/></svg>
+              Intercambiar
+            </button>
+          </div>
+
+          <div class="stage-divider" aria-hidden="true"></div>
+
+          <div class="selection-tools" id="selectionTools">
+            <span class="selection-label" id="selectionLabel">Foto 1</span>
+            <div class="zoom-control">
+              <button type="button" class="icon-btn" id="zoomOutBtn" title="Reducir zoom" aria-label="Reducir zoom">
+                <svg class="icon"><use href="#i-minus"/></svg>
+              </button>
+              <input type="range" id="zoomRange" min="1" max="4" step="0.01" value="1" aria-label="Zoom de la foto">
+              <button type="button" class="icon-btn" id="zoomInBtn" title="Aumentar zoom" aria-label="Aumentar zoom">
+                <svg class="icon"><use href="#i-plus"/></svg>
+              </button>
+              <span class="zoom-value" id="zoomValue">1.0×</span>
+            </div>
+            <button type="button" class="icon-btn" id="rotateBtn" title="Rotar 90°" aria-label="Rotar foto 90 grados">
+              <svg class="icon"><use href="#i-rotate"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="resetPhotoBtn" title="Restablecer encuadre" aria-label="Restablecer encuadre">
+              <svg class="icon"><use href="#i-reset"/></svg>
+            </button>
+            <button type="button" class="icon-btn danger" id="removePhotoBtn" title="Quitar foto" aria-label="Quitar foto">
+              <svg class="icon"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+
+          <p class="stage-hint">Rueda para zoom · Arrastra para mover · Doble clic para reemplazar</p>
+        </div>
+      </section>
+
+      <!-- ---------- Controles ---------- -->
+      <aside class="panel right-panel glass" aria-label="Ajustes del collage">
+        <div class="panel-head">
+          <div>
+            <h2>Ajustes</h2>
+            <p>Diseña a tu medida</p>
+          </div>
+          <svg class="icon head-icon"><use href="#i-sliders"/></svg>
+        </div>
+
+        <div class="panel-body">
+          <!-- Fotos -->
+          <section class="ctrl">
+            <h3><svg class="icon"><use href="#i-camera"/></svg>Fotos</h3>
+            <div class="progress-row">
+              <div class="progress"><span id="photoProgress"></span></div>
+              <span id="progressLabel">0 / 5</span>
+            </div>
+            <div class="btn-grid">
+              <button type="button" class="btn btn-ghost btn-sm" id="addPhotosSide">
+                <svg class="icon"><use href="#i-plus"/></svg>Añadir
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="demoBtn">
+                <svg class="icon"><use href="#i-sparkles"/></svg>Demo
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm danger-text" id="clearBtn">
+                <svg class="icon"><use href="#i-trash"/></svg>Vaciar
+              </button>
+            </div>
+          </section>
+
+          <!-- Diseño -->
+          <section class="ctrl">
+            <h3><svg class="icon"><use href="#i-grid"/></svg>Diseño</h3>
+            <label class="field">
+              <span class="field-top"><span>Espaciado</span><b id="gapVal">12 px</b></span>
+              <input type="range" id="gapRange" min="0" max="48" step="1" value="12">
+            </label>
+            <label class="field">
+              <span class="field-top"><span>Margen exterior</span><b id="padVal">22 px</b></span>
+              <input type="range" id="padRange" min="0" max="80" step="1" value="22">
+            </label>
+            <label class="field">
+              <span class="field-top"><span>Esquinas</span><b id="radiusVal">18 px</b></span>
+              <input type="range" id="radiusRange" min="0" max="64" step="1" value="18">
+            </label>
+          </section>
+
+          <!-- Título -->
+          <section class="ctrl">
+            <h3><svg class="icon"><use href="#i-type"/></svg>Título</h3>
+            <div class="switch-row">
+              <span>Mostrar título</span>
+              <div class="switch-tools">
+                <button type="button" class="mini-link" id="titleExample">Ejemplo</button>
+                <input type="checkbox" id="titleToggle" class="switch" aria-label="Mostrar título">
+              </div>
+            </div>
+            <div id="titleFields" hidden>
+              <input type="text" id="titleInput" class="text-input" placeholder="Título · ej. EQUIPO DE TRABAJO" maxlength="60" aria-label="Título del collage">
+              <input type="text" id="subtitleInput" class="text-input" placeholder="Subtítulo opcional" maxlength="80" aria-label="Subtítulo del collage">
+              <div class="select-field">
+                <select id="titlePosition" aria-label="Posición del título">
+                  <option value="auto">Posición automática</option>
+                  <option value="bottom-left">Abajo izquierda</option>
+                  <option value="bottom-center">Abajo centro</option>
+                  <option value="top-left">Arriba izquierda</option>
+                  <option value="top-center">Arriba centro</option>
+                </select>
+              </div>
+              <label class="field">
+                <span class="field-top"><span>Tamaño del título</span><b id="titleSizeVal">1.0×</b></span>
+                <input type="range" id="titleSize" min="0.7" max="1.6" step="0.05" value="1" aria-label="Tamaño del título">
+              </label>
+            </div>
+          </section>
+
+          <!-- Fondo -->
+          <section class="ctrl">
+            <h3><svg class="icon"><use href="#i-palette"/></svg>Fondo</h3>
+            <div class="segmented" id="bgModes" role="group" aria-label="Tipo de fondo">
+              <button type="button" data-bg="gradient" class="active">Degradado</button>
+              <button type="button" data-bg="color">Color</button>
+              <button type="button" data-bg="photo">Foto</button>
+              <button type="button" data-bg="gold">Oro</button>
+            </div>
+            <div class="swatches" id="gradSwatches"></div>
+            <div class="color-row" id="colorRow" hidden>
+              <input type="color" id="bgColorInput" value="#0a1730" aria-label="Color de fondo">
+              <span>Color personalizado</span>
+            </div>
+            <p class="note" id="photoBgNote" hidden>Se usa tu primera foto con un desenfoque suave y un velo azul.</p>
+            <p class="note" id="goldNote" hidden>Fondo negro con cintas doradas, líneas finas y trama de puntos.</p>
+          </section>
+
+          <!-- Filtro -->
+          <section class="ctrl">
+            <h3><svg class="icon"><use href="#i-wand"/></svg>Filtro de fotos</h3>
+            <div class="chips" id="filterChips"></div>
+          </section>
+
+          <!-- Exportar -->
+          <section class="ctrl export-ctrl">
+            <h3><svg class="icon"><use href="#i-download"/></svg>Exportar</h3>
+            <label class="field select-field">
+              <span class="field-top"><span>Resolución</span><b id="exportSize">3000 × 3000 px</b></span>
+              <select id="resSelect">
+                <option value="2000">2K · 2000 px</option>
+                <option value="3000" selected>3K · 3000 px</option>
+                <option value="4000">4K · 4000 px</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-primary btn-block" id="downloadSide">
+              <svg class="icon"><use href="#i-download"/></svg>
+              Descargar PNG
+            </button>
+            <p class="note">PNG sin pérdida, listo para imprimir o compartir.</p>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/templates.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
